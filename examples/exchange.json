@@ -1,0 +1,28 @@
+{
+  "version": "v0.1.0-draft",
+  "scope": {
+    "room": "orchard", "purpose": "compare-notes", "audience": ["a", "b"],
+    "sessions": ["session-a", "session-b"], "offers": ["offer-a", "offer-b"]
+  },
+  "expires": 10,
+  "budget": 2,
+  "events": [
+    {"type": "decision", "actor": "a", "revision": 0, "choice": "invite"},
+    {"type": "decision", "actor": "b", "revision": 0, "choice": "invite"},
+    {"type": "decision", "actor": "a", "revision": 1, "choice": "accept"},
+    {"type": "decision", "actor": "a", "revision": 2, "choice": "contact"},
+    {"type": "decision", "actor": "a", "revision": 3, "choice": "share"},
+    {"type": "decision", "actor": "b", "revision": 1, "choice": "accept"},
+    {"type": "decision", "actor": "b", "revision": 2, "choice": "share"},
+    {"type": "decision", "actor": "b", "revision": 3, "choice": "contact"},
+    {
+      "type": "reserve", "id": "turn-1", "sender": "a", "revisions": [4, 4],
+      "scope": {
+        "room": "orchard", "purpose": "compare-notes", "audience": ["a", "b"],
+        "sessions": ["session-a", "session-b"], "offers": ["offer-a", "offer-b"]
+      }
+    },
+    {"type": "decision", "actor": "b", "revision": 4, "choice": "withdraw"},
+    {"type": "complete", "id": "turn-1"}
+  ]
+}

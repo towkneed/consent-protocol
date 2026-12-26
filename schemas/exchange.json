@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Consent Protocol v0.1.0-draft synthetic trace",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "scope", "expires", "budget", "events"],
+  "properties": {
+    "version": {"const": "v0.1.0-draft"},
+    "scope": {"$ref": "#/$defs/scope"},
+    "expires": {"type": "integer", "minimum": 1, "maximum": 1000000},
+    "budget": {"type": "integer", "minimum": 1, "maximum": 1000},
+    "events": {
+      "type": "array", "maxItems": 4096,
+      "items": {"oneOf": [
+        {"$ref": "#/$defs/decision"},
+        {"$ref": "#/$defs/reserve"},
+        {"$ref": "#/$defs/complete"},
+        {"$ref": "#/$defs/advance"}
+      ]}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 64, "not": {"pattern": "[^a-zA-Z0-9_-]"}},
+    "counter": {"type": "integer", "minimum": 0, "maximum": 1000000},
+    "scope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["room", "purpose", "audience", "sessions", "offers"],
+      "properties": {
+        "room": {"$ref": "#/$defs/id"},
+        "purpose": {"$ref": "#/$defs/id"},
+        "audience": {"const": ["a", "b"]},
+        "sessions": {"$ref": "#/$defs/pair"},
+        "offers": {"$ref": "#/$defs/pair"}
+      }
+    },
+    "pair": {
+      "type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/id"}
+    },
+    "decision": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "actor", "revision", "choice"],
+      "properties": {
+        "type": {"const": "decision"},
+        "actor": {"enum": ["a", "b"]},
+        "revision": {"$ref": "#/$defs/counter"},
+        "choice": {"enum": [
+          "invite", "accept", "pause", "question", "condition", "reopen",
+          "decline", "withdraw", "contact", "share", "revoke-contact", "revoke-share"
+        ]}
+      }
+    },
+    "reserve": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "scope", "sender", "revisions"],
+      "properties": {
+        "type": {"const": "reserve"},
+        "id": {"$ref": "#/$defs/id"},
+        "sender": {"enum": ["a", "b"]},
+        "scope": {"$ref": "#/$defs/scope"},
+        "revisions": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/counter"}}
+      }
+    },
+    "complete": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {"type": {"const": "complete"}, "id": {"$ref": "#/$defs/id"}}
+    },
+    "advance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "to"],
+      "properties": {"type": {"const": "advance"}, "to": {"$ref": "#/$defs/counter"}}
+    }
+  }
+}
