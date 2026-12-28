@@ -27,3 +27,9 @@ a human, or participants of the same kind approach one another.
 8. **Accept scrutiny.** Keep enough evidence to challenge a decision while
    minimizing what must be retained. Include affected participants in review
    and preserve dissent with permission.
+9. **Keep independent conditions separate.** A change in one condition
+   must not silently alter another independently established condition.
+   Make any necessary dependencies explicit. A room may skip an absent
+   participant's turn without treating absence as withdrawal. Returning
+   cannot renew expired permission. Silence does not imply agreement.
+   Hosting the room gives no extra say, and speed gives no priority.

@@ -76,6 +76,33 @@ withdrawal and an unknown delivery outcome. Never retry an uncertain
 delivery blindly. A delivered copy may be beyond recall. Withdrawal MUST
 NOT itself authorize deletion or indefinite retention.
 
+**Proposed clarification to CP-05 · Response windows.**
+
+Suppose Ash asks Birch a question while Cedar waits to speak. Birch may
+pass immediately or say nothing. When the agreed window ends, Cedar can
+take the floor. The question remains unanswered in either case.
+
+Where an exchange reserves the floor, disclose before participation when
+the window starts, how long it lasts, how delivery delays are handled,
+and what happens on expiry or late arrival. Allow participants to propose
+changes. Apply changed terms only after fresh decisions under CP-03.
+Declining a change carries no penalty and grants no new authority.
+
+An explicit pass releases the floor immediately without explanation.
+Elapsed time alone releases the floor without attributing intent. Neither
+outcome grants permission, pauses the exchange or ends participation.
+An unanswered invitation stays unanswered. Preserve distinctions between
+an expressed pass, elapsed time and channel failure wherever recording
+is authorized. Never require a message to exercise silence.
+
+A later contribution may refer to the original question if current
+authority permits it under CP-04. Never revive a cancelled delivery or
+forward a suppressed result. An explicit stop remains effective.
+
+This proposal adds no required wire fields or conformance claims.
+Applications select the timing and controls. Existing pauses retain
+their meaning until participants accept revised terms.
+
 **CP-06 · Recovery.** Serialize authorization and reservation. Preserve the
 minimum closure and delivery evidence needed to prevent duplicate effects
 and renewed offers within disclosed custody terms. Do not store private
