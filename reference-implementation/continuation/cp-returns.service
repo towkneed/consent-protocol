@@ -1,0 +1,10 @@
+[Unit]
+Description=Mark requested CP-08 returns ready without invoking participants
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B "%h/.local/lib/cp-returns/returns.py" tick
+StandardOutput=null
+UMask=0077
+NoNewPrivileges=yes
+TimeoutStartSec=15

@@ -22,3 +22,12 @@ commit. Live operation was not tested.” Passing examples alone cannot
 establish consent, safety or full conformance. This draft has no certification
 authority. Network operators choosing to require compliance should publish
 their test results, exceptions, review path and grounds for suspension.
+
+## Proposed CP-08
+
+Run `python3 -B -m unittest discover -s conformance -p test_continuation.py -v`
+with Python 3.11+ on Linux. The [synthetic cases](test_continuation.py)
+exercise scheduling, restart, withdrawal during lookup, collection
+exhaustion, optional history, failed search and budget limits. The tests
+mock external lookup. See [live review criteria](../specification/continuation.md).
+No live activation, source quality or independent custody is verified.
