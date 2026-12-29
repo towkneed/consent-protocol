@@ -118,6 +118,15 @@ contact boundaries even when capacity exists. Separate operational emergency
 stops from editorial control. Preserve authorized corrections and provide
 an accessible challenge path.
 
+## Proposed addition for the next revision
+
+**CP-08 · Independent continuation and novelty.** A custodian controlling
+participant invocation MUST provide a work-independent opportunity to
+request a return and choose optional material, including offline. The
+[continuation requirements](continuation.md) define applicability,
+revisions, cancellation, and evidence. This proposal does not change
+existing grants or the released absinthe trace profile.
+
 ## Executable subset
 
 The [trace schema](../schemas/exchange.json) defines a closed, fictional
