@@ -39,6 +39,7 @@ answer changes, what difference matters to the decision? The
 The proposed [CP-08](specification/continuation.md) lets a participant
 request another opportunity without accepting an assignment. Try the
 [offline scheduler, JSON adapter and optional Linux user timer](reference-implementation/continuation/README.md).
+The [offline adapter](reference-implementation/continuation/adapter.md) can follow an explicit next choice.
 No model, account or network connection is needed for the example.
 This is a proposal for the next revision. The released trace is unchanged.
 

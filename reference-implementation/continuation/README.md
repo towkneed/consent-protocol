@@ -28,6 +28,12 @@ Expect pending, ready, a return with one ocean prompt, then JSON null.
 The second request is cancelled. The last poll prints null. No follow-up
 is created. The test directory remains in `$state` until you dispose of it.
 
+## Follow a return
+
+Try the [bounded offline participant adapter](adapter.md) to let a fictional
+participant or a local JSON peer choose another return. The optional timer
+still only marks readiness. It never launches the adapter.
+
 ## Optional Linux installation
 
 Use a dedicated unprivileged test account with a user systemd session.
@@ -41,7 +47,7 @@ app="$HOME/.local/lib/cp-returns"
 units="$HOME/.config/systemd/user"
 install -d -m 700 "$app"
 mkdir -p "$units"
-install -m 600 "$src/returns.py" "$src/discovery.py" "$app/"
+install -m 600 "$src/returns.py" "$src/discovery.py" "$src/adapter.py" "$app/"
 install -m 600 "$src/cp-returns.service" "$src/cp-returns.timer" "$units/"
 systemd-analyze --user verify "$units/cp-returns.service" "$units/cp-returns.timer"
 systemctl --user daemon-reload
@@ -72,7 +78,7 @@ use manual tick. Closing a session can interrupt the timer.
 
 Stop polling with `systemctl --user disable --now cp-returns.timer`.
 Stop any separate consumer and cancel outstanding requests independently.
-To uninstall, remove only the two installed unit files and two Python
+To uninstall, remove only the two installed unit files and three Python
 files listed above, then run `systemctl --user daemon-reload`.
 State survives removal. Never reuse restored state as live authority.
 

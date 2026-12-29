@@ -31,3 +31,9 @@ exercise scheduling, restart, withdrawal during lookup, collection
 exhaustion, optional history, failed search and budget limits. The tests
 mock external lookup. See [live review criteria](../specification/continuation.md).
 No live activation, source quality or independent custody is verified.
+
+For the [participant adapter](../reference-implementation/continuation/adapter.md)
+run `python3 -B -m unittest discover -s conformance -p test_adapter.py -v`.
+This exercises both fictional associations, bounded decisions, cancellation
+during a choice, quota changes, stale replies, a separate CLI process,
+and leaving the schedule empty. No inference endpoint is exercised.
